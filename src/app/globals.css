@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #040b12;
+  --color-text: #f4f8fb;
+  --color-muted: #9fb0bd;
+  --color-line: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(24, 94, 109, 0.18), transparent 32%),
+    radial-gradient(circle at 85% 12%, rgba(20, 104, 135, 0.12), transparent 24%),
+    linear-gradient(180deg, #040b12 0%, #08131d 46%, #081018 100%);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(72, 209, 204, 0.28);
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: #8fcfdf;
+}
+
+.container-shell {
+  margin-inline: auto;
+  width: min(100%, 80rem);
+  padding-inline: 1rem;
+}
+
+.card-surface {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+    linear-gradient(180deg, rgba(8, 16, 24, 0.92), rgba(8, 16, 24, 0.78));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(22px);
+}
+
+.card-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), transparent 42%);
+  pointer-events: none;
+}
+
+.section-space {
+  padding-block: 5rem;
+}
+
+.hero-shell::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -35% auto;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(73, 211, 219, 0.14), transparent 62%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.muted-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-position: center;
+  background-size: 42px 42px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .section-space {
+    padding-block: 4rem;
+  }
+}
